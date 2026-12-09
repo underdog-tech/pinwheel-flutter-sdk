@@ -24,6 +24,15 @@ REPO="underdog-tech/pinwheel-flutter-sdk"
 echo ">> pubspec.yaml version: $VERSION"
 echo ">> Release tag: $TAG"
 
+# Refuse to tag from a superseded CircleCI approval if the release branch has moved on.
+if [[ -n "${CIRCLE_BRANCH:-}" ]]; then
+  git fetch origin "$CIRCLE_BRANCH" --depth=1
+  if [[ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]]; then
+    echo "ERROR: HEAD ($(git rev-parse --short HEAD)) is no longer at origin/$CIRCLE_BRANCH ($(git rev-parse --short FETCH_HEAD)). Approve the latest workflow instead." >&2
+    exit 1
+  fi
+fi
+
 if git rev-parse "$TAG" >/dev/null 2>&1; then
   echo "ERROR: Tag $TAG already exists locally."
   exit 1
