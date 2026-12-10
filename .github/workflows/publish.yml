@@ -26,8 +26,14 @@ jobs:
             exit 1
           fi
 
-          if curl -sf "https://pub.dev/api/packages/pinwheel/versions/${VERSION}" > /dev/null; then
+          bash scripts/check-ios-sdk.sh
+
+          HTTP_STATUS="$(curl -s -o /dev/null -w '%{http_code}' "https://pub.dev/api/packages/pinwheel/versions/${VERSION}")"
+          if [[ "${HTTP_STATUS}" == "200" ]]; then
             echo "ERROR: pinwheel ${VERSION} is already published on pub.dev. Refusing to republish."
+            exit 1
+          elif [[ "${HTTP_STATUS}" != "404" ]]; then
+            echo "ERROR: Unexpected HTTP status ${HTTP_STATUS} querying pub.dev for pinwheel ${VERSION}."
             exit 1
           fi
 

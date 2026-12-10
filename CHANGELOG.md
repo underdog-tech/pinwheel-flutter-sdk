@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## 4.x Releases
 
-- `4.x` Releases - [4.2.0](#420) | [4.1.0](#410) | [4.0.1](#401) | [4.0.0](#400)
+- `4.x` Releases - [4.3.0](#430) | [4.2.0](#420) | [4.1.0](#410) | [4.0.1](#401) | [4.0.0](#400)
 
 ## 3.x Releases
 
@@ -23,6 +23,12 @@ All notable changes to this project will be documented in this file.
 - `0.0.x` Releases - [0.0.1](#001) | [0.0.2](#002) | [0.0.3](#003)
 
 ---
+
+### [4.3.0](https://github.com/underdog-tech/pinwheel-flutter-sdk/releases/tag/v4.3.0)
+
+- Add Swift Package Manager support (`ios/pinwheel/Package.swift`) alongside CocoaPods (`ios/pinwheel.podspec`). SwiftPM support requires Flutter 3.41+; apps using CocoaPods continue to work with no setup changes. Apps on Flutter < 3.41 that opted into experimental SwiftPM should upgrade to Flutter 3.41+ or disable SwiftPM (`flutter config --no-enable-swift-package-manager`) to use CocoaPods.
+- Bundle `PinwheelSDK.xcframework` (4.1.1, which adds SSE support for Link) directly inside the plugin, removing the dependency on CocoaPods trunk.
+- Migrate the example app's iOS project to Swift Package Manager and add CI verification for the vendored iOS binary.
 
 ### [4.2.0](https://github.com/underdog-tech/pinwheel-flutter-sdk/releases/tag/4.2.0)
 

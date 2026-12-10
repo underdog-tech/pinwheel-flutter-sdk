@@ -7,10 +7,10 @@ public struct PinwheelEventChannelArgument: Codable {
     public var payload: String?
 }
 
-public class SwiftPinwheelPlugin: NSObject, FlutterPlugin {
+public class PinwheelPlugin: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "pinwheel", binaryMessenger: registrar.messenger())
-        let instance = SwiftPinwheelPlugin()
+        let instance = PinwheelPlugin()
         registrar.addMethodCallDelegate(instance, channel: channel)
 
         let factory = FLNativeViewFactory(messenger: registrar.messenger())
@@ -102,7 +102,7 @@ class FLNativeView: NSObject, FlutterPlatformView {
             return
         }
         var config = PinwheelConfig(
-            mode: .sandbox, environment: .production, sdk: "flutter", version: "4.2.0")
+            mode: .sandbox, environment: .production, sdk: "flutter", version: "4.3.0")
         config.useSecureOrigin = _useSecureOrigin ?? false
         let useDarkMode = _useDarkMode ?? false
         _pinwheelVC = PinwheelViewController(

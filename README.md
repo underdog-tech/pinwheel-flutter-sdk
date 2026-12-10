@@ -112,6 +112,11 @@ Add the `NSCameraUsageDescription` key to your app's `Info.plist`. iOS terminate
 ### iOS
 
 - Deployment target: iOS 15.0 or greater.
+- Bundles `PinwheelSDK.xcframework` directly inside the plugin—no separate CocoaPods trunk or SwiftPM setup is required.
+- Supports both **Swift Package Manager** (default in Flutter 3.44+; requires Flutter 3.41+) and **CocoaPods** automatically based on your app's configuration.
+- **Upgrading from earlier versions:**
+  - If your app is on **Flutter < 3.41** and previously opted into experimental SwiftPM (`flutter config --enable-swift-package-manager`), upgrade to Flutter 3.41+ or disable SwiftPM (`flutter config --no-enable-swift-package-manager`) so Flutter falls back to CocoaPods.
+  - If your `ios/Podfile` (or another pod in your app) still pulls in the standalone `PinwheelSDK` CocoaPod, or your Xcode project adds `pinwheel-ios-sdk` separately via SwiftPM, remove it or coordinate migration—CocoaPods and SwiftPM reject builds with duplicate `PinwheelSDK.xcframework` targets.
 
 ## License
 

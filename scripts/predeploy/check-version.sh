@@ -38,4 +38,5 @@ if [[ "$PODSPEC_VERSION" != "$VERSION" ]]; then
   exit 1
 fi
 
+bash scripts/check-ios-sdk.sh
 echo ">> Version check passed."
